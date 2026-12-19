@@ -5,6 +5,11 @@ It started as the midterm project (layered architecture, Spring Data JPA, valida
 pagination) and is extended here into a **secure, documented RESTful web service** with
 **Spring Security**, **centralized exception handling** and **Swagger (OpenAPI)**.
 
+## Background
+
+- **Midterm:** library backend (Authors, Books, Categories, Reviews) with layered architecture, Spring Data JPA, validation, cover image upload and pagination. Repo: https://github.com/levanilekvinadze24/library-api_MIdterm_
+- **Assignment 1 (this repo):** the same API as a secure REST service: Spring Security (HTTP Basic, BCrypt, users in the database), JSON error handling and Swagger UI.
+
 **Stack:** Java 21+ · Spring Boot 3.5 · Spring Web (JSON) · Spring Security (HTTP Basic, BCrypt) · Spring Data JPA (Hibernate) · PostgreSQL (H2 for quick runs/tests) · Bean Validation · springdoc-openapi (Swagger UI) · Maven
 
 ---
