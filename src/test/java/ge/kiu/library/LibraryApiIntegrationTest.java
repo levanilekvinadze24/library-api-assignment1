@@ -382,6 +382,14 @@ class LibraryApiIntegrationTest {
         assertThat(saved.getPassword()).startsWith("$2").isNotEqualTo("user123");
         assertThat(passwordEncoder.matches("user123", saved.getPassword())).isTrue();
 
+        // PUT also needs a logged-in user
+        Long fantasyId = categoryRepository.findByNameIgnoreCase("Fantasy").orElseThrow().getId();
+        anonymous.perform(put("/api/categories/{id}", fantasyId).contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"name": "Fantasy", "description": "Changed"}
+                                """))
+                .andExpect(status().isUnauthorized());
+
         Book robot = bookRepository.findByIsbn("9780553382563").orElseThrow();
         anonymous.perform(delete("/api/books/{id}", robot.getId()))
                 .andExpect(status().isUnauthorized());
